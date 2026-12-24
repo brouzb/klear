@@ -1,0 +1,40 @@
+[package]
+name = "klear"
+version = "1.0.0"
+description = "Klear - Smart Duplicate File Finder for Windows"
+authors = ["Klear Team"]
+edition = "2021"
+
+[lib]
+name = "klear_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["protocol-asset"] }
+tauri-plugin-dialog = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+jwalk = "0.8"
+rayon = "1.10"
+blake3 = "1.5"
+same-file = "1"
+trash = "5"
+regex = "1"
+
+imagesize = "0.13"
+kamadak-exif = "0.5"
+lofty = "0.21"
+mp4 = "0.14"
+zip = { version = "2", default-features = false, features = ["deflate"] }
+lopdf = "0.34"
+
+[profile.release]
+panic = "abort"
+codegen-units = 4
+lto = "thin"
+opt-level = 3
+strip = true
